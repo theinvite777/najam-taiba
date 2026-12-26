@@ -281,8 +281,7 @@ async function openEnvelope(){
   const er = env.getBoundingClientRect(), tr = body2.getBoundingClientRect();
   const k = tr.width / er.width;
   env.style.transform = `translate(${(tr.left - er.left) / S}px,${(tr.bottom - er.height * k - er.top) / S}px) scale(${k})`;
-  flap.style.transition = 'transform 2.4s cubic-bezier(.6,.02,.25,1), opacity 1s ease';
-  flap.style.opacity = 0;                                   // the lifted flap gives way to the page-2 envelope's own flap
+  // the open triangular flap blends straight into the page-2 envelope's own flap
   await wait(900);
   $('intro').classList.add('gone');                         // hand over to the page-2 envelope underneath
   await wait(250);
@@ -303,7 +302,8 @@ $('replay').addEventListener('click', async () => {
   const intro = $('intro'), seal = $('seal'), flap = $('flap'), env = $('env');
   for (const el of [env, flap, seal, $('p1img')]) el.style.transition = 'none';
   Object.assign(env.style, {transform: '', opacity: 1}); env.querySelector('.shadowbox').style.opacity = 0;
-  Object.assign(flap.style, {transform: '', zIndex: '', opacity: ''}); $('inner').style.zIndex = '';
+  Object.assign(flap.style, {transform: '', zIndex: '', opacity: ''});
+  Object.assign(flap.querySelector('.back').style, {transition: 'none', opacity: ''}); $('inner').style.zIndex = '';
   $('pocket').style.zIndex = '';
   seal.classList.remove('lit'); $('p1img').style.opacity = 1;
   intro.classList.remove('gone');
