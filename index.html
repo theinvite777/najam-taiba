@@ -34,7 +34,7 @@ body.locked{overflow:hidden;height:100svh}
 .el.in{opacity:1;transform:none}
 /* page-2 envelope: the contents rise out of the pocket */
 .env2 .lyr{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.env2 .clip{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 48.1%,50.1% 64.7%,0 47.7%)}
+.env2 .clip{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 48.14%,49.98% 71.67%,0 48.16%)}
 .env2 .pc{position:absolute;display:block;transform:translateY(calc(var(--u)*800));transition:transform 2.4s cubic-bezier(.22,.7,.2,1)}
 .env2.out .pc{transform:none}
 .env2 .full{opacity:0;transition:opacity .9s ease}
@@ -285,7 +285,7 @@ async function openEnvelope(){
   flap.style.opacity = 0;                                   // the lifted flap gives way to the page-2 envelope's own flap
   await wait(900);
   $('intro').classList.add('gone');                         // hand over to the page-2 envelope underneath
-  await wait(1000);
+  await wait(250);
   env2.classList.add('out');                                // photo, letter, heart and flower rise out, one after another
   await wait(2200);
   document.body.classList.remove('locked');
