@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Najam &amp; Taiba</title>
+<meta name="claude:search" content="An interactive wedding invitation website: a sealed burgundy envelope with a gold wax seal opens with a tap, then the invitation continues as one long scrolling page where the artwork, names, date and venue gently fade in, with background music and a map button. It looks like luxury paper stationery on ivory cotton paper.">
+<meta name="description" content="You are invited — Najam &amp; Taiba">
+<meta name="theme-color" content="#efede8">
+<link rel="preload" href="img/page1.jpg" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#7a1a2c;--gold:#b89a63;--paper:#efede8;--W:min(100vw,540px);--u:calc(var(--W) / 1080)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{min-height:100%;color:var(--ink);background:var(--paper) url(img/paper.jpg) top center/var(--W) auto repeat;font-family:"Cinzel",Georgia,serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
+
+/* ---------- the long invitation ---------- */
+#doc{position:relative;width:var(--W);margin:0 auto}
+.el{position:absolute;will-change:transform,opacity}
+.el img{display:block;width:100%;height:100%}
+.el .pi{width:100%;height:100%;will-change:transform}
+/* reveal styles (before → after) */
+.el.text{opacity:0;transform:translateY(calc(var(--u)*34));transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.el.decor{opacity:0;transform:translateY(calc(var(--u)*70)) scale(.965);transition:opacity 1.6s ease,transform 1.9s cubic-bezier(.2,.7,.2,1)}
+.el.line{opacity:0;transition:opacity 1s ease}
+.el.line .pi{clip-path:inset(0 50% 0 50%);transition:clip-path 1.8s cubic-bezier(.3,.6,.2,1)}
+.el.line.in .pi{clip-path:inset(0 0 0 0)}
+.el.card{opacity:0;transform:perspective(1600px) rotateX(9deg) translateY(calc(var(--u)*90)) scale(.96);transform-origin:50% 100%;transition:opacity 1.6s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.el.child{will-change:auto}
+.el.in{opacity:1;transform:none}
+/* page-2 envelope: the contents rise out of the pocket */
+.env2 .lyr{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.env2 .clip{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 48.1%,50.1% 64.7%,0 47.7%)}
+.env2 .pc{position:absolute;display:block;transform:translateY(calc(var(--u)*800));transition:transform 2.4s cubic-bezier(.22,.7,.2,1)}
+.env2.out .pc{transform:none}
+.env2 .full{opacity:0;transition:opacity .9s ease}
+.env2.done .full{opacity:1}
+#map{position:absolute;border-radius:calc(var(--u)*34);z-index:3}
+#end{position:absolute;left:0;right:0;text-align:center}
+#replay{font:500 calc(var(--u)*26)/1 "Cinzel",Georgia,serif;letter-spacing:.2em;color:var(--ink);background:transparent;border:1px solid var(--gold);border-radius:40px;padding:calc(var(--u)*22) calc(var(--u)*44);cursor:pointer;min-height:44px}
+.scrollcue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);font:500 11px/1 "Cinzel",Georgia,serif;letter-spacing:.3em;color:var(--ink);opacity:0;transition:opacity 1s;pointer-events:none;text-align:center;z-index:4}
+.scrollcue.show{opacity:.7}
+.scrollcue i{display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- the sealed envelope (first screen) ---------- */
+#intro{position:fixed;inset:0;z-index:6;background:var(--paper) url(img/paper.jpg) center/cover;transition:opacity 1s ease}
+#intro.gone{opacity:0;pointer-events:none}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.layer{position:absolute;inset:0;width:1080px;height:1920px}
+#p1img{display:block;transition:opacity 1.4s ease}
+#env{position:absolute;left:70px;top:761px;width:940px;height:600px;perspective:2400px;perspective-origin:50% 10%;transform-origin:0 0;transition:transform 1.5s cubic-bezier(.45,0,.2,1),opacity 1s ease}
+#env .shadowbox{position:absolute;inset:0;border-radius:6px;box-shadow:0 30px 60px -18px rgba(60,10,20,.45),0 8px 18px -6px rgba(60,10,20,.35);opacity:0;transition:opacity 1.2s}
+#inner,#pocket{position:absolute;left:0;top:0;width:940px;height:600px}
+#flap{position:absolute;left:0;top:0;width:940px;height:410px;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.6,.02,.25,1)}
+#flap .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#flap .back{transform:rotateX(180deg)}
+#seal{position:absolute;left:362px;top:300px;width:216px;height:216px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px);transition:transform .9s ease,filter .9s ease}
+#seal img{width:100%;height:100%}
+#glint{position:absolute;left:18px;top:18px;width:180px;height:180px;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+#glint::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,244,214,.75) 50%,transparent 60%);transform:translateX(-110%);animation:glint 4.5s ease-in-out 1.5s infinite}
+#seal.lit #glint::after{animation:glint 1.1s ease-in-out 1 forwards}
+@keyframes glint{0%{transform:translateX(-110%)}35%,100%{transform:translateX(110%)}}
+#hit{position:absolute;left:40px;top:300px;width:1000px;height:1350px;cursor:pointer}
+
+#music{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,154,99,.8);background:rgba(250,246,240,.85);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .8s;z-index:9;cursor:pointer}
+#music.show{opacity:1;pointer-events:auto}
+#music svg{width:20px;height:20px}
+#music .off{display:none}#music.muted .on{display:none}#music.muted .off{display:block}
+#veil{position:fixed;inset:0;background:var(--paper);display:grid;place-items:center;z-index:10;transition:opacity .8s}
+#veil span{font:400 14px/1 "Cinzel",Georgia,serif;letter-spacing:.3em;color:var(--ink);opacity:.7}
+</style>
+</head>
+<body class="locked">
+<div id="veil"><span>A LETTER FOR YOU</span></div>
+
+<!-- the long invitation, revealed after the envelope opens -->
+<main id="doc" aria-label="Invitation"></main>
+<div class="scrollcue" id="cue">SCROLL<i></i></div>
+
+<!-- first screen: the sealed envelope -->
+<div id="intro">
+  <div id="stage">
+    <img id="p1img" class="layer" src="img/page1.jpg" alt="A note from the heart — Najam &amp; Taiba. Tap to open">
+    <div id="env">
+      <div class="shadowbox"></div>
+      <img id="inner" src="img/env_inner.webp" alt="">
+      <img id="pocket" src="img/env_pocket.webp" alt="">
+      <div id="flap">
+        <img class="face front" src="img/env_flap.webp" alt="">
+        <img class="face back" src="img/env_lining.webp" alt="">
+        <div id="seal"><img src="img/env_seal.webp" alt=""><div id="glint"></div></div>
+      </div>
+    </div>
+    <div id="hit" role="button" tabindex="0" aria-label="Tap to open the invitation"></div>
+  </div>
+</div>
+
+<button id="music" type="button" aria-label="Music on or off">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+</button>
+<audio id="audio" src="audio/music.mp3" preload="auto" loop playsinline></audio>
+
+<script>
+{
+/* layers cut from the Canva pages: page, kind, x, y, w, h, file (design px, 1080 wide) */
+const LAYERS = [
+{"page": 2, "kind": "text", "x": 445, "y": 853, "w": 194, "h": 37, "src": "p2_t05.png"},
+{"page": 2, "kind": "text", "x": 260, "y": 1426, "w": 561, "h": 39, "src": "p2_t06.png"},
+{"page": 2, "kind": "text", "x": 333, "y": 1554, "w": 418, "h": 46, "src": "p2_t07.png"},
+{"page": 2, "kind": "text", "x": 358, "y": 1631, "w": 340, "h": 115, "src": "p2_t08.png"},
+{"page": 2, "kind": "decor", "x": 40, "y": 277, "w": 998, "h": 1134, "src": "p2_d00.png"},
+{"page": 2, "kind": "decor", "x": 419, "y": 1488, "w": 234, "h": 38, "src": "p2_d01.png"},
+{"page": 2, "kind": "decor", "x": 357, "y": 1680, "w": 329, "h": 53, "src": "p2_d02.png"},
+{"page": 3, "kind": "text", "x": 282, "y": 296, "w": 527, "h": 135, "src": "p3_t00.png"},
+{"page": 3, "kind": "text", "x": 431, "y": 483, "w": 231, "h": 34, "src": "p3_t01.png"},
+{"page": 3, "kind": "text", "x": 314, "y": 528, "w": 464, "h": 34, "src": "p3_t02.png"},
+{"page": 3, "kind": "text", "x": 395, "y": 646, "w": 305, "h": 121, "src": "p3_t03.png"},
+{"page": 3, "kind": "text", "x": 521, "y": 792, "w": 49, "h": 49, "src": "p3_t04.png"},
+{"page": 3, "kind": "text", "x": 416, "y": 868, "w": 238, "h": 98, "src": "p3_t05.png"},
+{"page": 3, "kind": "text", "x": 254, "y": 1070, "w": 574, "h": 34, "src": "p3_t06.png"},
+{"page": 3, "kind": "text", "x": 373, "y": 1115, "w": 334, "h": 34, "src": "p3_t07.png"},
+{"page": 3, "kind": "text", "x": 266, "y": 1228, "w": 549, "h": 112, "src": "p3_t08.png"},
+{"page": 3, "kind": "text", "x": 481, "y": 1360, "w": 119, "h": 38, "src": "p3_t09.png"},
+{"page": 3, "kind": "text", "x": 447, "y": 1427, "w": 186, "h": 35, "src": "p3_t10.png"},
+{"page": 3, "kind": "text", "x": 339, "y": 1587, "w": 403, "h": 32, "src": "p3_t11.png"},
+{"page": 3, "kind": "decor", "x": 0, "y": 0, "w": 1080, "h": 1857, "src": "p3_d00.png"},
+{"page": 4, "kind": "text", "x": 502, "y": 160, "w": 349, "h": 153, "src": "p4_t00.png"},
+{"page": 4, "kind": "text", "x": 303, "y": 381, "w": 471, "h": 42, "src": "p4_t01.png"},
+{"page": 4, "kind": "text", "x": 456, "y": 433, "w": 166, "h": 54, "src": "p4_t02.png"},
+{"page": 4, "kind": "text", "x": 270, "y": 1482, "w": 36, "h": 36, "src": "p4_t03.png"},
+{"page": 4, "kind": "text", "x": 426, "y": 1643, "w": 228, "h": 13, "src": "p4_t04.png"},
+{"page": 4, "kind": "text", "x": 396, "y": 1670, "w": 273, "h": 78, "src": "p4_t05.png"},
+{"page": 4, "kind": "decor", "x": 3, "y": 0, "w": 1042, "h": 1599, "src": "p4_d00.png"},
+{"page": 4, "kind": "decor", "x": 397, "y": 1682, "w": 244, "h": 42, "src": "p4_d01.png"}
+];
+const MAP = {page:4, x:190, y:1444, w:700, h:128, href:'https://maps.app.goo.gl/GoY92VgLNi4Gqcta8?g_st=ic'};
+const PAD_TOP = 90, GAP = 120, PAD_END = 300;
+
+const $ = id => document.getElementById(id);
+const doc = $('doc'), audio = $('audio'), music = $('music'), stage = $('stage');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---- lay the pages one after another as one continuous invitation ---- */
+const pages = [2, 3, 4];
+const range = {};
+for (const p of pages) {
+  const ls = LAYERS.filter(l => l.page === p);
+  range[p] = [Math.min(...ls.map(l => l.y)), Math.max(...ls.map(l => l.y + l.h))];
+}
+const offset = {}; let y = PAD_TOP;
+for (const p of pages) { offset[p] = y - range[p][0]; y += range[p][1] - range[p][0] + GAP; }
+const total = y - GAP + PAD_END;
+doc.style.height = `calc(var(--u) * ${total})`;
+const px = v => `calc(var(--u) * ${v})`;
+const place = (el, x, yy, w, h) => Object.assign(el.style, {left: px(x), top: px(yy), width: px(w), height: px(h)});
+
+/* photo, letter, heart and flower: cut from the Canva pieces export, placed where they sit on page 2 (design px, relative to the envelope box) */
+const PIECES = [{"n": "photo", "x": 88.62, "y": 12.85, "w": 421.54, "h": 581.54, "d": 0.0}, {"n": "letter", "x": 539.69, "y": 131.62, "w": 333.54, "h": 491.69, "d": 0.32}, {"n": "heart", "x": 306.46, "y": 439.31, "w": 385.85, "h": 339.69, "d": 0.64}, {"n": "flower", "x": 141.54, "y": 483.62, "w": 300.92, "h": 297.23, "d": 0.96}];
+const ENV2 = LAYERS.find(l => l.page === 2 && l.src === 'p2_d00.png');
+const inEnv2 = l => l !== ENV2 && l.page === 2 && l.kind === 'text' && l.y < 1340 && l.y >= ENV2.y;
+const env2 = document.createElement('div');
+env2.className = 'el env2';
+place(env2, ENV2.x, ENV2.y + offset[2], ENV2.w, ENV2.h);
+env2.innerHTML = '<img class="lyr" src="env2/back.webp" alt=""><div class="clip">' + PIECES.map(p => `<img class="pc" src="pieces/${p.n}.webp" alt="" style="left:calc(var(--u)*${p.x});top:calc(var(--u)*${p.y});width:calc(var(--u)*${p.w});height:calc(var(--u)*${p.h});transition-delay:${p.d}s">`).join('') + '</div><img class="lyr" src="env2/pocket.webp" alt=""><img class="lyr full" src="env2/full.webp" alt="">';
+const body2 = document.createElement('div');                 /* the envelope body, used to line up the opening */
+body2.style.cssText = `position:absolute;left:${(88-ENV2.x)/ENV2.w*100}%;top:${(680-ENV2.y)/ENV2.h*100}%;width:${902/ENV2.w*100}%;height:${660/ENV2.h*100}%`;
+env2.appendChild(body2);
+doc.appendChild(env2);
+const blocks = [];
+LAYERS.filter(l => l.kind === 'decor' && l !== ENV2).concat(LAYERS.filter(l => l.kind === 'text' && !inEnv2(l))).forEach(l => {
+  const el = document.createElement('div');
+  let kind = l.kind;
+  if (kind === 'decor' && l.h < 70 && l.w > 120) kind = 'line';          // thin rules draw themselves
+  if (kind === 'decor' && l.page === 3 && l.h > 1200) kind = 'card';     // the invitation card lifts in
+  el.className = 'el ' + kind;
+  el.innerHTML = `<div class="pi"><img src="lay/${l.src.replace('.png','.webp')}" alt="" decoding="async"></div>`;
+  /* lettering that sits on a big piece of artwork travels with it and appears just after it */
+  const host = kind === 'text' && blocks.find(b => b.l.page === l.page && l.y >= b.l.y && l.y + l.h <= b.l.y + b.l.h && l.x >= b.l.x && l.x + l.w <= b.l.x + b.l.w);
+  if (host) {
+    place(el, l.x - host.l.x, l.y - host.l.y, l.w, l.h);
+    el.classList.add('child');
+    host.el.appendChild(el);
+  } else {
+    place(el, l.x, l.y + offset[l.page], l.w, l.h);
+    el.dataset.par = l.page === 4 ? 0 : (kind === 'decor' && l.h > 500) ? .045 : (kind === 'decor' ? .02 : 0);   // venue stays put so the map button lines up
+    doc.appendChild(el);
+  }
+  if (l.kind === 'decor' && l.h > 500) blocks.push({l, el});
+});
+const a = document.createElement('a');
+a.id = 'map'; a.href = MAP.href; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'View on map');
+place(a, MAP.x, MAP.y + offset[MAP.page], MAP.w, MAP.h); doc.appendChild(a);
+const end = document.createElement('div');
+end.id = 'end'; end.style.top = px(total - PAD_END + 110);
+end.innerHTML = '<button id="replay" type="button">REPLAY</button>';
+doc.appendChild(end);
+
+/* ---- reveal as each piece scrolls into view ---- */
+const io = new IntersectionObserver(entries => {
+  const vis = entries.filter(e => e.isIntersecting).sort((p, q) => p.boundingClientRect.top - q.boundingClientRect.top);
+  vis.forEach((e, i) => {
+    e.target.style.transitionDelay = (i * 0.14) + 's';
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.child').forEach((c, j) => { c.style.transitionDelay = (0.9 + i * 0.14 + j * 0.16) + 's'; c.classList.add('in'); });
+    const lp = e.target.classList.contains('line') && e.target.firstChild; if (lp) lp.style.transitionDelay = e.target.style.transitionDelay;
+    io.unobserve(e.target);
+  });
+}, {rootMargin: '0px 0px -12% 0px', threshold: 0.12});
+
+/* ---- gentle parallax on the artwork ---- */
+const pars = [...doc.querySelectorAll('.el:not(.env2)')].filter(e => +e.dataset.par);
+let ticking = false;
+function parallax(){
+  ticking = false;
+  const vh = innerHeight;
+  for (const el of pars) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    const d = (r.top + r.height / 2) - vh / 2;
+    el.firstChild.style.transform = `translate3d(0,${(-d * el.dataset.par).toFixed(1)}px,0)`;
+  }
+}
+addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+  if (scrollY > 40) $('cue').classList.remove('show');
+}, {passive: true});
+
+/* ---- fit the envelope screen ---- */
+function fit(){
+  const vw = innerWidth, vh = innerHeight, s = Math.min(vw / 1080, vh / 1920);
+  stage.style.transform = `translate(${(vw - 1080 * s) / 2}px,${(vh - 1920 * s) / 2}px) scale(${s})`;
+  parallax();
+}
+addEventListener('resize', fit); fit();
+
+/* ---- preload ---- */
+const first = ['page1.jpg','paper.jpg','env_inner.webp','env_pocket.webp','env_flap.webp','env_lining.webp','env_seal.webp'].map(s => 'img/' + s)
+  .concat(['back','pocket','full'].map(s => 'env2/' + s + '.webp')).concat(['photo','letter','heart','flower'].map(s => 'pieces/' + s + '.webp'))
+  .concat(LAYERS.filter(l => l.page === 2).map(l => 'lay/' + l.src.replace('.png','.webp')));
+Promise.all(first.map(s => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i.decode ? i.decode().catch(() => {}) : 0); i.src = s; })))
+  .then(() => { $('veil').style.opacity = 0; setTimeout(() => $('veil').remove(), 900); });
+
+/* ---- music ---- */
+function startMusic(){
+  try { audio.volume = 0; } catch (e) {}
+  const p = audio.play();
+  if (p && p.then) p.then(() => { let v = 0; const t = setInterval(() => { v = Math.min(1, v + .05); try { audio.volume = v; } catch (e) {} if (v >= 1) clearInterval(t); }, 90); })
+    .catch(() => music.classList.add('muted'));
+  music.classList.add('show');
+}
+music.addEventListener('click', () => {
+  if (audio.paused) { audio.play().then(() => music.classList.remove('muted')).catch(() => {}); }
+  else { audio.pause(); music.classList.add('muted'); }
+});
+
+/* ---- open the envelope, then hand over to the scrolling invitation ---- */
+let opened = false, busy = false;
+async function openEnvelope(){
+  if (busy || opened) return; busy = true;
+  startMusic();                         // the tap is the permission to play sound
+  const seal = $('seal'), flap = $('flap'), env = $('env');
+  seal.classList.add('lit');
+  seal.style.transform = 'translateZ(2px) scale(1.05)'; seal.style.filter = 'brightness(1.12)';
+  $('p1img').style.opacity = 0;
+  env.querySelector('.shadowbox').style.opacity = 1;
+  scrollTo(0, 0);
+  await wait(1000);
+  seal.style.transform = 'translateZ(2px)'; seal.style.filter = '';
+  flap.style.transform = 'rotateX(178deg)';                 // the flap lifts open
+  await wait(1150);
+  flap.style.zIndex = 0; $('inner').style.zIndex = 0; $('pocket').style.zIndex = 2;
+  await wait(1300);
+  /* the opened envelope settles into its place on the invitation */
+  const S = stage.getBoundingClientRect().width / 1080;
+  const er = env.getBoundingClientRect(), tr = body2.getBoundingClientRect();
+  const k = tr.width / er.width;
+  env.style.transform = `translate(${(tr.left - er.left) / S}px,${(tr.bottom - er.height * k - er.top) / S}px) scale(${k})`;
+  flap.style.transition = 'transform 2.4s cubic-bezier(.6,.02,.25,1), opacity 1s ease';
+  flap.style.opacity = 0;                                   // the lifted flap gives way to the page-2 envelope's own flap
+  await wait(900);
+  $('intro').classList.add('gone');                         // hand over to the page-2 envelope underneath
+  await wait(1000);
+  env2.classList.add('out');                                // photo, letter, heart and flower rise out, one after another
+  await wait(2200);
+  document.body.classList.remove('locked');
+  doc.querySelectorAll('.el:not(.child):not(.env2)').forEach(el => io.observe(el));
+  await wait(1300);
+  env2.classList.add('done');                               // settle on the exact page-2 artwork
+  opened = true; busy = false;
+  setTimeout(() => scrollY < 40 && $('cue').classList.add('show'), 2200);
+}
+$('hit').addEventListener('click', openEnvelope);
+$('hit').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); } });
+
+/* ---- replay: back to the sealed envelope ---- */
+$('replay').addEventListener('click', async () => {
+  const intro = $('intro'), seal = $('seal'), flap = $('flap'), env = $('env');
+  for (const el of [env, flap, seal, $('p1img')]) el.style.transition = 'none';
+  Object.assign(env.style, {transform: '', opacity: 1}); env.querySelector('.shadowbox').style.opacity = 0;
+  Object.assign(flap.style, {transform: '', zIndex: '', opacity: ''}); $('inner').style.zIndex = '';
+  $('pocket').style.zIndex = '';
+  seal.classList.remove('lit'); $('p1img').style.opacity = 1;
+  intro.classList.remove('gone');
+  await wait(1700);
+  document.body.classList.add('locked'); scrollTo(0, 0);
+  doc.querySelectorAll('.el').forEach(el => { el.style.transitionDelay = '0s'; el.classList.remove('in'); });
+  env2.classList.remove('out', 'done');
+  for (const el of [env, flap, seal, $('p1img')]) el.style.transition = '';
+  opened = false;
+});
+}
+</script>
+</body>
+</html>
