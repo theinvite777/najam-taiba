@@ -73,8 +73,8 @@ body.locked{overflow:hidden;height:100svh}
 #flap{position:absolute;left:0;top:0;width:940px;height:410px;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.6,.02,.25,1)}
 #flap .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #flap .back{transform:rotateX(180deg)}
-#seal{position:absolute;left:362px;top:300px;width:216px;height:216px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px);transition:transform .9s ease,filter .9s ease}
-#seal img{width:100%;height:100%}
+#seal{position:absolute;left:364px;top:307px;width:216px;height:216px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(2px);transition:transform .9s ease,filter .9s ease}
+#seal img{width:100%;height:100%;filter:drop-shadow(2px 9px 9px rgba(50,8,18,.5))}
 #glint{position:absolute;left:18px;top:18px;width:180px;height:180px;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
 #glint::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,244,214,.75) 50%,transparent 60%);transform:translateX(-110%);animation:glint 4.5s ease-in-out 1.5s infinite}
 #seal.lit #glint::after{animation:glint 1.1s ease-in-out 1 forwards}
