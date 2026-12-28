@@ -105,7 +105,7 @@ body.locked{overflow:hidden;height:100svh}
       <img id="inner" src="img/env_inner.webp" alt="">
       <img id="pocket" src="img/env_pocket.webp" alt="">
       <div id="flap">
-        <img class="face front" src="img/env_flap.webp" alt="">
+        <img class="face front" src="img/env_flap2.webp" alt="">
         <img class="face back" src="img/env_lining.webp" alt="">
         <div id="seal"><img src="img/env_seal.webp" alt=""><div id="glint"></div></div>
       </div>
@@ -254,7 +254,7 @@ function fit(){
 addEventListener('resize', fit); fit();
 
 /* ---- preload ---- */
-const first = ['page1.jpg','paper.jpg','env_inner.webp','env_pocket.webp','env_flap.webp','env_lining.webp','env_seal.webp'].map(s => 'img/' + s)
+const first = ['page1.jpg','paper.jpg','env_inner.webp','env_pocket.webp','env_flap2.webp','env_lining.webp','env_seal.webp'].map(s => 'img/' + s)
   .concat(['back','pocket','full'].map(s => 'env2/' + s + '.webp')).concat(['photo','letter','heart','flower'].map(s => 'pieces/' + s + '.webp'))
   .concat(LAYERS.filter(l => l.page === 2).map(l => 'lay/' + l.src.replace('.png','.webp')));
 Promise.all(first.map(s => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i.decode ? i.decode().catch(() => {}) : 0); i.src = s; })))
